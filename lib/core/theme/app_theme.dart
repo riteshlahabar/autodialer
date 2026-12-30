@@ -18,7 +18,7 @@ class AppTheme {
       surfaceContainerHighest: AppColors.borderLight,
       onSurfaceVariant: AppColors.subtleLight,
       outline: AppColors.borderLight,
-      shadow: Colors.black.withOpacity(0.2),
+      shadow: Colors.black.withValues(alpha: 0.2),
       tertiary: const Color(0xFF22C55E),
       onTertiary: Colors.white,
       inversePrimary: AppColors.contentLight,

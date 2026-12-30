@@ -34,7 +34,7 @@ class NextQueueTile extends StatelessWidget {
             width: 56,
             height: 56,
             decoration: BoxDecoration(
-              color: cs.primary.withOpacity(0.1),
+              color: cs.primary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(28),
             ),
             child: Icon(Icons.phone_forwarded, color: cs.primary, size: 28),

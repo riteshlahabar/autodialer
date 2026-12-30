@@ -16,7 +16,7 @@ class CurrentCallTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: cs.surface,
         borderRadius: BorderRadius.circular(12),
@@ -34,7 +34,7 @@ class CurrentCallTile extends StatelessWidget {
             width: 56,
             height: 56,
             decoration: BoxDecoration(
-              color: cs.primary.withOpacity(0.1),
+              color: cs.primary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(28),
             ),
             child: Icon(Icons.phone_in_talk, color: cs.primary, size: 28),
@@ -48,7 +48,7 @@ class CurrentCallTile extends StatelessWidget {
                   Text(
                     name!,
                     style: TextStyle(
-                      fontSize: 20,
+                      fontSize: 17,
                       fontWeight: FontWeight.bold,
                       color: cs.onSurface,
                     ),
@@ -56,7 +56,7 @@ class CurrentCallTile extends StatelessWidget {
                 Text(
                   number,
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: cs.onSurface,
                   ),
@@ -64,7 +64,7 @@ class CurrentCallTile extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   'Call Duration: $duration',
-                  style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant),
+                  style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
                 ),
               ],
             ),
