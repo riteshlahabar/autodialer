@@ -21,6 +21,7 @@ class RecordingService {
 
     // Ensure file exists and is not empty
     final f = File(filePath);
+    print("❌ File not found: $filePath");
     if (!await f.exists()) throw Exception('Recording file not found');
 
     var size = await f.length();
@@ -48,7 +49,7 @@ class RecordingService {
     } else {
       mimeSubtype = 'mpeg'; // fallback
     }
-
+    print("🎵 MIME type: audio/$mimeSubtype");
     // Read file bytes and create multipart part with correct MIME type
     final bytes = await File(filePath).readAsBytes();
     final part = MultipartFile.fromBytes(
@@ -80,12 +81,13 @@ class RecordingService {
 
     // Handle unsuccessful response
     if (res.statusCode != 201) {
-      throw DioException(
+      print("❌ Upload failed with status: ${res.statusCode}");
+      throw DioException(        
         requestOptions: res.requestOptions,
         response: res,
         message: 'Recording upload failed',
         type: DioExceptionType.badResponse,
       );
-    }    
+    }
   }
 }

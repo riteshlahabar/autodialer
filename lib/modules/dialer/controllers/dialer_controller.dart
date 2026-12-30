@@ -484,8 +484,12 @@ class DialerController extends GetxController {
           }
 
           final path = await RecordingController.getRecordedFilePath();
+          print("📁 Recorded file path: $path");
           if (path != null) {
             try {
+              final file = File(path);
+              final fileSize = await file.length();
+              print("📊 File exists! Size: $fileSize bytes");
               await recService.uploadRecording(
                 filePath: path,
                 spreadsheetId: spreadsheetId,
@@ -497,6 +501,7 @@ class DialerController extends GetxController {
               );
               // Clean local temp file
               try {
+                 print("✅ Upload successful");
                 await File(path).delete();
               } catch (_) {}
             } catch (e) {

@@ -5,10 +5,10 @@ class RecordingController {
     'com.yourcompany.yourapp/recording',
   );
 
-  static Future<void> requestPermissions() async {
-    await _channel.invokeMethod('requestPermissions');
-    print("🎙️ Requesting recording permissions...");
-  }
+  // static Future<void> requestPermissions() async {
+  //   await _channel.invokeMethod('requestPermissions');
+  //   print("🎙️ Requesting recording permissions...");
+  // }
 
   static Future<void> startRecording({int? rowIndex}) async {
   await _channel.invokeMethod('startRecording', {'rowIndex': rowIndex});
